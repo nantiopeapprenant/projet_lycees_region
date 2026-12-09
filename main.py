@@ -4,8 +4,9 @@ import pandas as pd
 resultats_lycees = pd.read_csv("data/resultats-lycees.csv", sep=";", dtype=str)
 ips_lycees = pd.read_csv("data/ips-lycees.csv", sep=";", dtype=str)
 
-print(resultats_lycees)
+# print(resultats_lycees)
 
+## PREPARATION DE LA TABLE
 
 # Je filtre mes 2 tables sur la Region Grand- Est et l'année 2025
 
@@ -23,7 +24,11 @@ resultats_ge_2025 = resultats_lycees.loc[
     colonnes,
 ]
 
-print(resultats_ge_2025)  # 197 lignes
+print(
+    "Le fichier résultats 2025 pour le Grand Est contient :",
+    len(resultats_ge_2025),
+    "lignes",
+)  # 197 lignes
 
 colonnes = ["uai", "ips_voie_gt"]
 
@@ -33,18 +38,22 @@ ips_ge_2025 = ips_lycees.loc[
     colonnes,
 ]
 
-print(ips_ge_2025)  # 312 lignes
+print(
+    "Le fichiers IPS pour le millésime 2025 pour le Grand Est contient :",
+    len(ips_ge_2025),
+    "lignes",
+)  # 312 lignes
 
 # Je merge mes tables resultats et ips | 197 lignes 6 colonnes
 stats_ge_2025 = pd.merge(resultats_ge_2025, ips_ge_2025, on="uai")
-print(stats_ge_2025)
+print("nombre de lignes dans la table mergée stats:", len(stats_ge_2025))
 
 # je vérifie les valeurs manquantes | 15 valeurs manquantes sur les valeurs ajoutées
-# val_manquantes = stats_ge_2025.isna().sum()
-# print(val_manquantes)
+val_manquantes = stats_ge_2025.isna().sum()
+print("Les colonnes qui contiennent les valeurs manquantes:", val_manquantes)
 
-## Calcul des stats
 
+## CALCUL DES STATISTIQUES
 colonnes_num = ["taux_men_total", "va_men_total", "ips_voie_gt"]
 
 for col in colonnes_num:
@@ -80,7 +89,7 @@ print(
     corr_ips_mention.round(2),
 )
 
-
+## VISUALISATION
 # Nuage de points
 
 public = stats_ge_2025[stats_ge_2025["secteur"] == "public"]
@@ -106,4 +115,41 @@ plt.xlabel("IPS lycées")
 plt.ylabel("taux de mention en %")
 plt.title("Lien entre IPS et taux de mention (Grand Est 2025)")
 plt.legend()
+plt.show()
+plt.savefig("figures.png")
+
+
+# Par tranche d'IPS
+# 1. Créer une colonne de tranches d'IPS
+stats_ge_2025["tranche_ips"] = pd.cut(
+    stats_ge_2025["ips_voie_gt"],
+    bins=[0, 110, 125, 140, 1000],
+    labels=["moins de 110", "110 à 125", "125 à 140", "Plus de 140)"],
+)
+
+print(stats_ge_2025)
+
+# 2. Calculer le taux de mention moyen par tranche
+moyennes = (
+    stats_ge_2025.groupby(["tranche_ips", "secteur"], observed=False)["taux_men_total"]
+    .mean()
+    .round(1)
+    .unstack()
+)
+
+print(moyennes)
+
+
+# 3. Tracer les barres
+moyennes.plot.bar(
+    rot=0, width=0.7, color=["#dce4e4", "#f2f2ef"], edgecolor=["#3b6e75", "#666666"]
+)
+
+plt.title("Taux de mentions moyen par tranche d'IPS et secteur")
+plt.xlabel("IPS de la voie générale et technologique")
+plt.ylabel("Taux de mentions moyen (%)")
+plt.ylim(0, 100)
+plt.legend(title="Secteur")
+plt.tight_layout()
+plt.savefig("figures/Taux de mentions moyen par tranche d'IPS et secteur.png")
 plt.show()

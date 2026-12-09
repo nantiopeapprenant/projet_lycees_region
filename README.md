@@ -5,7 +5,7 @@ L'objectif du projet est de répondre à la question : dans la région Grand-Est
 ## Les données
 ```
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
-Deux fichiers au format CSV : 
+Deux fichiers au format CSV à copier dans `data`: 
 - ips-lycées : un lycée, une session (secteur, taux de mentions, valeur ajoutée)
 - resultats-lycées : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
@@ -30,6 +30,9 @@ privé sous contrat    2.1
 public                0.3
 Name: va_men_total, dtype: float64
 Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
+![alt text](image.png)
+![alt text](image-1.png)
+
 ```
 ## Résultats 
 
