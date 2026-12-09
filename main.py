@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 
 resultats_lycees = pd.read_csv("data/resultats-lycees.csv", sep=";", dtype=str)
@@ -47,9 +48,7 @@ print(stats_ge_2025)
 colonnes_num = ["taux_men_total", "va_men_total", "ips_voie_gt"]
 
 for col in colonnes_num:
-    stats_ge_2025[col] = pd.to_numeric(
-        stats_ge_2025[col].astype(str).str.replace(",", "."), errors="coerce"
-    )
+    stats_ge_2025[col] = pd.to_numeric(stats_ge_2025[col], errors="coerce")
 
 # je retire les valeurs manquantes pour la stat valeur ajoutée
 va_moyenne_sans_na = stats_ge_2025.dropna(subset=["va_men_total"])
@@ -76,4 +75,35 @@ print(va_moyenne)  # sur mes 182 individus
 
 # Calcul de la corrélation
 corr_ips_mention = stats_ge_2025["ips_voie_gt"].corr(stats_ge_2025["taux_men_total"])
-print(corr_ips_mention.round(2))
+print(
+    "Le taux de corrélation entre l'IPS et le taux de mention est de",
+    corr_ips_mention.round(2),
+)
+
+
+# Nuage de points
+
+public = stats_ge_2025[stats_ge_2025["secteur"] == "public"]
+prive = stats_ge_2025[stats_ge_2025["secteur"] == "privé sous contrat"]
+
+plt.scatter(
+    public["ips_voie_gt"],
+    public["taux_men_total"],
+    color="royalblue",
+    label="Public",
+    alpha=0.7,
+)
+plt.scatter(
+    prive["ips_voie_gt"],
+    prive["taux_men_total"],
+    color="crimson",
+    label="Privé sous contrat",
+    alpha=0.7,
+)
+
+# plt.scatter(stats_ge_2025["ips_voie_gt"], stats_ge_2025["taux_men_total"])
+plt.xlabel("IPS lycées")
+plt.ylabel("taux de mention en %")
+plt.title("Lien entre IPS et taux de mention (Grand Est 2025)")
+plt.legend()
+plt.show()
