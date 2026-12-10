@@ -20,6 +20,7 @@ Activer l'environnement virtuel
 Lancer le (`main.py`) depuis (`VS Code`)
 
 Sortie attendue: 
+```
 Population = 197 établissements pour le nb de lycées total, le tx de mention et l'ips moyen 
                     nb_lycees  tx_mention  ips_moyen
 secteur
@@ -34,6 +35,7 @@ public                0.3
 Name: va_men_total, dtype: float64
 
 Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
+```
 
 2 graphes : 
 Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
