@@ -2,22 +2,22 @@
 ```
 L'objectif du projet est d'apporter des éléments de réponse à la question suivante : dans la région Grand-Est, pour l'année 2025, les lycées privés font-ils mieux que les lycées publics ?
 ```
-## Les données
+## Données
 ```
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
-Deux fichiers au format CSV à copier dans `data: 
+Deux fichiers au format CSV à copier dans (`data`): 
 - ips-lycées : un lycée, une session (secteur, taux de mentions, valeur ajoutée)
 - resultats-lycées : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
 ```
 ## Installer
 ```
-Installer pandas et matplotlib 
+Installer (`pandas`) et (`matplotlib`)
 Activer l'environnement virtuel 
 ```
 ## Lancer
 ```
-Lancer le main.py depuis VS Code
+Lancer le (`main.py`) depuis (`VS Code`)
 
 Sortie attendue: 
 Population = 197 établissements pour le nb de lycées total, le tx de mention et l'ips moyen 
@@ -57,7 +57,7 @@ Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
 
 **Population :** 182 établissements.
 
-| Secteur | Valeur ajoutée moyenne (`va_men_total`) |
+| Secteur | Valeur ajoutée moyenne |
 | :--- | :---: |
 | **Privé sous contrat** | 2,1 |
 | **Public** | 0,3 |
