@@ -117,7 +117,7 @@ plt.scatter(
 plt.scatter(
     prive["ips_voie_gt"],
     prive["taux_men_total"],
-    color="#004d57",
+    color="teal",
     label="Privé sous contrat",
     alpha=0.8,
 )
@@ -152,7 +152,7 @@ moyennes = (
 
 
 # 3. Tracer le diagramme en barres
-moyennes.plot.bar(rot=0, width=0.7, color=["royalblue", "teal"])
+moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
 
 plt.title("Taux de mentions moyen par tranche d'IPS et secteur | Grand-Est 2025")
 plt.xlabel("IPS de la voie générale et technologique")
