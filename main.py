@@ -15,10 +15,13 @@ print("\n0. PREPARATION DES DONNEES\n")
 
 colonnes = [
     "uai",
+    "libelle_uai",
     "secteur",
     "code_region",
     "libelle_region",
     "taux_men_total",
+    "taux_reu_total",
+    "presents_total",
     "va_men_total",
 ]
 
@@ -60,14 +63,22 @@ print(
     "\n1. CALCUL DES STATISTIQUES : TAUX DE MENTION, IPS MOYEN ET VALEUR AJOUTEE MOYENNE\n"
 )
 
+
 ## CALCUL DES STATISTIQUES
-colonnes_num = ["taux_men_total", "va_men_total", "ips_voie_gt"]
+colonnes_num = [
+    "taux_men_total",
+    "va_men_total",
+    "ips_voie_gt",
+    "taux_reu_total",
+    "presents_total",
+]
 
 for col in colonnes_num:
     stats_ge_2025[col] = pd.to_numeric(stats_ge_2025[col], errors="coerce")
 
 # je retire les valeurs manquantes pour la stat valeur ajoutée
 va_moyenne_sans_na = stats_ge_2025.dropna(subset=["va_men_total"])
+
 
 # Je calcule les stats par secteur
 resume = (
@@ -88,6 +99,29 @@ print(resume)
 
 print("Population :", len(va_moyenne_sans_na), "établissements")
 print(va_moyenne)
+
+
+print(
+    "\nRECHERCHE DES VALEURS REMARQUABLES : LES 3 LYCEES PRIVES AVEC DE FAIBLES TX DE MENTION\n"
+)
+
+# je recherche les lycees privés avec les taux de mention les plus faibles
+
+prives = stats_ge_2025[stats_ge_2025["secteur"] == "privé sous contrat"]
+print(prives["secteur"].value_counts())
+
+tx_mention_faibles = prives.sort_values(by="taux_men_total", ascending=True).head(3)
+print(
+    tx_mention_faibles[
+        [
+            "libelle_uai",
+            "taux_men_total",
+            "ips_voie_gt",
+            "taux_reu_total",
+            "presents_total",
+        ]
+    ]
+)
 
 
 print("\n2. CALCUL DE LA CORRELATION ENTRE TAUX DE MENTION ET IPS MOYEN\n")
@@ -134,8 +168,8 @@ plt.show()
 # 1. Créer une colonne de tranches d'IPS
 stats_ge_2025["tranche_ips"] = pd.cut(
     stats_ge_2025["ips_voie_gt"],
-    bins=[0, 110, 125, 140, 300],
-    labels=["moins de 110", "110 à 125", "125 à 140", "Plus de 140)"],
+    bins=[0, 90, 110, 130, 140, 150],
+    labels=["moins de 90", "90 à 110", "110 à 130", "130 à 150", "Plus de 150"],
 )
 
 # print(stats_ge_2025)
@@ -150,14 +184,49 @@ moyennes = (
 
 # print(moyennes)
 
+effectifs = (
+    stats_ge_2025.groupby(["tranche_ips", "secteur"], observed=False)["taux_men_total"]
+    .count()
+    .unstack()
+)
 
-# 3. Tracer le diagramme en barres
-moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
+# 3. Tracer le diagramme en barres en récupérant l'objet 'ax'
+ax = moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
+
+# Ajouter les effectifs (n=...) au-dessus de chaque barre
+for i, container in enumerate(ax.containers):
+    etiquettes = [f"n={int(n)}" if n > 0 else "" for n in effectifs.iloc[:, i]]
+    ax.bar_label(container, labels=etiquettes, padding=3, fontsize=9)
 
 plt.title("Taux de mentions moyen par tranche d'IPS et secteur | Grand-Est 2025")
 plt.xlabel("IPS de la voie générale et technologique")
 plt.ylabel("Taux de mentions moyen (%)")
-plt.ylim(0, 100)
+plt.ylim(0, 105)  # Légèrement augmenté à 105 pour que n=... ne touche pas le haut
+plt.legend(title="Secteur")
+plt.tight_layout()
+plt.savefig("figures/Taux de mentions moyen par tranche d'IPS et secteur.png")
+plt.show()
+# 3. Tracer le diagramme en barres
+moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
+
+effectifs = (
+    stats_ge_2025.groupby(["tranche_ips", "secteur"], observed=False)["taux_men_total"]
+    .count()
+    .unstack()
+)
+
+# 3. Tracer le diagramme en barres en récupérant l'objet 'ax'
+ax = moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
+
+# Ajouter les effectifs (n=...) au-dessus de chaque barre
+for i, container in enumerate(ax.containers):
+    etiquettes = [f"n={int(n)}" if n > 0 else "" for n in effectifs.iloc[:, i]]
+    ax.bar_label(container, labels=etiquettes, padding=3, fontsize=9)
+
+plt.title("Taux de mentions moyen par tranche d'IPS et secteur | Grand-Est 2025")
+plt.xlabel("IPS de la voie générale et technologique")
+plt.ylabel("Taux de mentions moyen (%)")
+plt.ylim(0, 105)  # Légèrement augmenté à 105 pour que n=... ne touche pas le haut
 plt.legend(title="Secteur")
 plt.tight_layout()
 plt.savefig("figures/Taux de mentions moyen par tranche d'IPS et secteur.png")
