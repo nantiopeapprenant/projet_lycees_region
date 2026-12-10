@@ -1,22 +1,22 @@
 # [BRIEF 6 bis] | Les lycées privés et publics de la Région Grand-Est en 2025
-```
+
 L'objectif du projet est d'apporter des éléments de réponse à la question suivante : dans la région Grand-Est, pour l'année 2025, les lycées privés font-ils mieux que les lycées publics ?
-```
+
 ## Données
-```
+
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
 Deux fichiers au format CSV à copier dans (`data`): 
 - ips-lycées : un lycée, une session (secteur, taux de mentions, valeur ajoutée)
 - resultats-lycées : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
-```
+
 ## Installer
-```
+
 Installer (`pandas`) et (`matplotlib`)
 Activer l'environnement virtuel 
-```
+
 ## Lancer
-```
+
 Lancer le (`main.py`) depuis (`VS Code`)
 
 Sortie attendue: 
@@ -39,7 +39,7 @@ Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
 Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
 Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
 
-```
+
 ## Résultats 
 
 ### Indicateurs globaux
