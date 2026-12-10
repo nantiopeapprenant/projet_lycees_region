@@ -38,8 +38,8 @@ Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
 ```
 
 2 graphes : 
-Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
-Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
+- Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
+- Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
 
 
 ## Résultats 
