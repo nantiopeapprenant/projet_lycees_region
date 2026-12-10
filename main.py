@@ -31,7 +31,7 @@ print(
     "Le fichier résultats 2025 pour le Grand Est contient :",
     len(resultats_ge_2025),
     "lignes",
-)  # 197 lignes
+)
 
 colonnes = ["uai", "ips_voie_gt"]
 
@@ -45,9 +45,9 @@ print(
     "Le fichiers IPS pour le millésime 2025 pour le Grand Est contient :",
     len(ips_ge_2025),
     "établissements",
-)  # 312 lignes
+)
 
-# Je merge mes tables resultats et ips | 197 lignes 6 colonnes, une ligne par lycée
+# Je merge mes tables resultats et ips | une ligne par lycée
 stats_ge_2025 = pd.merge(resultats_ge_2025, ips_ge_2025, on="uai")
 print("Nombre d'établissements dans la table mergée stats:", len(stats_ge_2025))
 
@@ -80,14 +80,14 @@ resume = (
     .round(1)
 )
 
-# Valeur ajoutée sans mes 15 individus pour lesquels j'ai des valeurs manquantes
+# Valeur ajoutée sans mes individus pour lesquels j'ai des valeurs manquantes
 va_moyenne = va_moyenne_sans_na.groupby("secteur")["va_men_total"].mean().round(1)
 
 print("Population =", len(stats_ge_2025), "établissements")
-print(resume)  # sur mes 197 individus
+print(resume)
 
 print("Population :", len(va_moyenne_sans_na), "établissements")
-print(va_moyenne)  # sur mes 182 individus
+print(va_moyenne)
 
 
 print("\n2. CALCUL DE LA CORRELATION ENTRE TAUX DE MENTION ET IPS MOYEN\n")
