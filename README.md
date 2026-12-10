@@ -1,11 +1,11 @@
-# [BRIEF 6 bis] : Les lycées d'une région privés et publics
+# [BRIEF 6 bis] | Les lycées privés et publics de la Région Grand-Est en 2025
 ```
-L'objectif du projet est de répondre à la question : dans la région Grand-Est , les lycées privés font-ils mieux que les lycées publics ?
+L'objectif du projet est d'apporter des éléments de réponse à la question suivante : dans la région Grand-Est, pour l'année 2025, les lycées privés font-ils mieux que les lycées publics ?
 ```
 ## Les données
 ```
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
-Deux fichiers au format CSV à copier dans `data`: 
+Deux fichiers au format CSV à copier dans `data: 
 - ips-lycées : un lycée, une session (secteur, taux de mentions, valeur ajoutée)
 - resultats-lycées : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
@@ -18,25 +18,67 @@ Activer l'environnement virtuel
 ## Lancer
 ```
 Lancer le main.py depuis VS Code
+
 Sortie attendue: 
-Population = 197 établissements
+Population = 197 établissements pour le nb de lycées total, le tx de mention et l'ips moyen 
                     nb_lycees  tx_mention  ips_moyen
 secteur
 privé sous contrat         57        70.7      125.9
 public                    140        58.8      107.9
-Population : 182 établissements
+
+Population : 182 établissements pour la valeur ajoutée moyenne 
+
 secteur
 privé sous contrat    2.1
 public                0.3
 Name: va_men_total, dtype: float64
+
 Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
-![alt text](image.png)
-![alt text](image-1.png)
+
+2 graphes : 
+Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
+Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
 
 ```
 ## Résultats 
 
+### Indicateurs globaux
+
+**Population :** 197 établissements (pour le nombre de lycées total, le taux de mention et l'IPS moyen).
+
+| Secteur | Nombre de lycées | Taux de mention (%) | IPS moyen |
+| :--- | :---: | :---: | :---: |
+| **Privé sous contrat** | 57 | 70,7 | 125,9 |
+| **Public** | 140 | 58,8 | 107,9 |
+
+---
+
+### Valeur ajoutée moyenne
+
+**Population :** 182 établissements.
+
+| Secteur | Valeur ajoutée moyenne (`va_men_total`) |
+| :--- | :---: |
+| **Privé sous contrat** | 2,1 |
+| **Public** | 0,3 |
+
+---
+
+### Analyse et visualisations
+
+* **Corrélation :** Le taux de corrélation entre l'IPS et le taux de mention est de **0,73**.
+* **Graphiques :**
+  * *Nuage de points :* Lien entre IPS et taux de mention (Grand-Est 2025)
+  * *Histogramme en bâtons :* Taux de mentions moyen par tranche d'IPS et secteur
 
 
+### Conclusion : Analyse des lycées du Grand-Est (2025)
+
+* **Répartition des établissements :** Dans la région Grand-Est, en 2025, **3 lycées sur 4 (71 %)** sont des lycées publics, ce qui est cohérent avec la moyenne nationale (environ 75 % de lycées publics contre 25 % relevant du secteur privé).
+* **Taux de mention :** Il est meilleur dans le secteur privé que dans le public (**70,7 %** contre **58,8 %**, soit un écart de **11,9 points**), ce dernier se situant exactement dans la moyenne nationale qui est de 58,8 % *(source : Ministère de l'Éducation)*.
+* **Profil social (IPS) :** Le profil social moyen est significativement plus favorable dans les lycées privés que dans le public, avec **18 points d'écart** (**125,9** contre **107,9**).
+* **Valeur ajoutée :** Elle est positive dans les deux cas (**2,1** dans le privé contre **0,3** dans le public) et traduit la capacité des deux secteurs à faire progresser les élèves au-delà de leur profil socio-économique de départ.
+
+> **À retenir :** Après l'analyse de ces principaux indicateurs de réussite au baccalauréat, on peut conclure que, à profil social équivalent, **les lycées privés ne font pas mieux que les lycées publics**.
 
 

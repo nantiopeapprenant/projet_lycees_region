@@ -6,6 +6,9 @@ ips_lycees = pd.read_csv("data/ips-lycees.csv", sep=";", dtype=str)
 
 # print(resultats_lycees)
 
+
+print("\n0. PREPARATION DES DONNEES\n")
+
 ## PREPARATION DE LA TABLE
 
 # Je filtre mes 2 tables sur la Region Grand- Est et l'année 2025
@@ -41,17 +44,21 @@ ips_ge_2025 = ips_lycees.loc[
 print(
     "Le fichiers IPS pour le millésime 2025 pour le Grand Est contient :",
     len(ips_ge_2025),
-    "lignes",
+    "établissements",
 )  # 312 lignes
 
-# Je merge mes tables resultats et ips | 197 lignes 6 colonnes
+# Je merge mes tables resultats et ips | 197 lignes 6 colonnes, une ligne par lycée
 stats_ge_2025 = pd.merge(resultats_ge_2025, ips_ge_2025, on="uai")
-print("nombre de lignes dans la table mergée stats:", len(stats_ge_2025))
+print("Nombre d'établissements dans la table mergée stats:", len(stats_ge_2025))
 
 # je vérifie les valeurs manquantes | 15 valeurs manquantes sur les valeurs ajoutées
 val_manquantes = stats_ge_2025.isna().sum()
 print("Les colonnes qui contiennent les valeurs manquantes:", val_manquantes)
 
+
+print(
+    "\n1. CALCUL DES STATISTIQUES : TAUX DE MENTION, IPS MOYEN ET VALEUR AJOUTEE MOYENNE\n"
+)
 
 ## CALCUL DES STATISTIQUES
 colonnes_num = ["taux_men_total", "va_men_total", "ips_voie_gt"]
@@ -82,12 +89,17 @@ print(resume)  # sur mes 197 individus
 print("Population :", len(va_moyenne_sans_na), "établissements")
 print(va_moyenne)  # sur mes 182 individus
 
+
+print("\n2. CALCUL DE LA CORRELATION ENTRE TAUX DE MENTION ET IPS MOYEN\n")
+
+
 # Calcul de la corrélation
 corr_ips_mention = stats_ge_2025["ips_voie_gt"].corr(stats_ge_2025["taux_men_total"])
 print(
     "Le taux de corrélation entre l'IPS et le taux de mention est de",
     corr_ips_mention.round(2),
 )
+
 
 ## VISUALISATION
 # Nuage de points
@@ -105,29 +117,28 @@ plt.scatter(
 plt.scatter(
     prive["ips_voie_gt"],
     prive["taux_men_total"],
-    color="crimson",
+    color="#004d57",
     label="Privé sous contrat",
-    alpha=0.7,
+    alpha=0.8,
 )
 
-# plt.scatter(stats_ge_2025["ips_voie_gt"], stats_ge_2025["taux_men_total"])
 plt.xlabel("IPS lycées")
 plt.ylabel("taux de mention en %")
-plt.title("Lien entre IPS et taux de mention (Grand Est 2025)")
+plt.title("Lien entre IPS et taux de mention | Grand-Est 2025")
 plt.legend()
+plt.savefig("figures/Lien entre IPS et taux de mention.png")
 plt.show()
-plt.savefig("figures.png")
 
 
 # Par tranche d'IPS
 # 1. Créer une colonne de tranches d'IPS
 stats_ge_2025["tranche_ips"] = pd.cut(
     stats_ge_2025["ips_voie_gt"],
-    bins=[0, 110, 125, 140, 1000],
+    bins=[0, 110, 125, 140, 300],
     labels=["moins de 110", "110 à 125", "125 à 140", "Plus de 140)"],
 )
 
-print(stats_ge_2025)
+# print(stats_ge_2025)
 
 # 2. Calculer le taux de mention moyen par tranche
 moyennes = (
@@ -137,15 +148,13 @@ moyennes = (
     .unstack()
 )
 
-print(moyennes)
+# print(moyennes)
 
 
-# 3. Tracer les barres
-moyennes.plot.bar(
-    rot=0, width=0.7, color=["#dce4e4", "#f2f2ef"], edgecolor=["#3b6e75", "#666666"]
-)
+# 3. Tracer le diagramme en barres
+moyennes.plot.bar(rot=0, width=0.7, color=["royalblue", "teal"])
 
-plt.title("Taux de mentions moyen par tranche d'IPS et secteur")
+plt.title("Taux de mentions moyen par tranche d'IPS et secteur | Grand-Est 2025")
 plt.xlabel("IPS de la voie générale et technologique")
 plt.ylabel("Taux de mentions moyen (%)")
 plt.ylim(0, 100)
