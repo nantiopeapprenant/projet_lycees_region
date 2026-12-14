@@ -5,19 +5,19 @@ L'objectif du projet est d'apporter des éléments de réponse à la question su
 ## Données
 
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
-Deux fichiers au format CSV à copier dans (`data`): 
-- (`ips-colleges-rhone.csv`): un lycée, une session (secteur, taux de mentions, valeur ajoutée)
-- (`ips-lycees-rhone.csv`) : un lycée, une rentrée (IPS de la voie générale et technologique)
+Deux fichiers au format CSV à copier dans `data`: 
+- `ips-colleges-rhone.csv`: un lycée, une session (secteur, taux de mentions, valeur ajoutée)
+- `ips-lycees-rhone.csv` : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
 
 ## Installer
 
-Installer (`pandas`) et (`matplotlib`)
+Installer `pandas` et `matplotlib`
 Activer l'environnement virtuel 
 
 ## Lancer
 
-Lancer le (`main.py`) depuis (`VS Code`)
+Lancer le `main.py` depuis `VS Code`
 
 ```powershell
 uv venv
@@ -45,7 +45,7 @@ Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
 
 2 graphes : 
 - Nuage de points : Lien entre IPS et taux de mention (Grand-Est 2025)
-- Histogramme en bâton : Taux de mentions moyen par tranche d'IPS et secteur
+- Histogramme en bâtons : Taux de mentions moyen par tranche d'IPS et secteur
 ![Nuage de points : Lien entre IPS et taux de mention](figures/Lien%20entre%20IPS%20et%20taux%20de%20mention.png)
 
 ![Histogramme : Taux de mentions moyen par tranche d'IPS](figures/Taux%20de%20mentions%20moyen%20par%20tranche%20d'IPS%20et%20secteur.png)
