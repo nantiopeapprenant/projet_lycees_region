@@ -160,11 +160,14 @@ plt.xlabel("IPS lycées")
 plt.ylabel("taux de mention en %")
 plt.title("Lien entre IPS et taux de mention | Grand-Est 2025")
 plt.legend()
+# figtext utilise des coordonnées entre 0 et 1 : 0.01 = 1 % de la largeur ou de la hauteur de la figure
+plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
 plt.savefig("figures/Lien entre IPS et taux de mention.png")
 plt.show()
 
 
-# Par tranche d'IPS
+# Diagramme en bâtons par tranche d'IPS
+
 # 1. Créer une colonne de tranches d'IPS
 stats_ge_2025["tranche_ips"] = pd.cut(
     stats_ge_2025["ips_voie_gt"],
@@ -204,30 +207,6 @@ plt.ylabel("Taux de mentions moyen (%)")
 plt.ylim(0, 105)  # Légèrement augmenté à 105 pour que n=... ne touche pas le haut
 plt.legend(title="Secteur")
 plt.tight_layout()
-plt.savefig("figures/Taux de mentions moyen par tranche d'IPS et secteur.png")
-plt.show()
-# 3. Tracer le diagramme en barres
-moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
-
-effectifs = (
-    stats_ge_2025.groupby(["tranche_ips", "secteur"], observed=False)["taux_men_total"]
-    .count()
-    .unstack()
-)
-
-# 3. Tracer le diagramme en barres en récupérant l'objet 'ax'
-ax = moyennes.plot.bar(rot=0, width=0.7, color=["teal", "royalblue"])
-
-# Ajouter les effectifs (n=...) au-dessus de chaque barre
-for i, container in enumerate(ax.containers):
-    etiquettes = [f"n={int(n)}" if n > 0 else "" for n in effectifs.iloc[:, i]]
-    ax.bar_label(container, labels=etiquettes, padding=3, fontsize=9)
-
-plt.title("Taux de mentions moyen par tranche d'IPS et secteur | Grand-Est 2025")
-plt.xlabel("IPS de la voie générale et technologique")
-plt.ylabel("Taux de mentions moyen (%)")
-plt.ylim(0, 105)  # Légèrement augmenté à 105 pour que n=... ne touche pas le haut
-plt.legend(title="Secteur")
-plt.tight_layout()
+plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
 plt.savefig("figures/Taux de mentions moyen par tranche d'IPS et secteur.png")
 plt.show()

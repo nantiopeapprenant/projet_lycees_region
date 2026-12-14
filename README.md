@@ -6,8 +6,8 @@ L'objectif du projet est d'apporter des éléments de réponse à la question su
 
 Résultats des lycées généraux et technologiques au bac 2025 et IPS des lycées, rentrée 2024-2025 (DEPP)
 Deux fichiers au format CSV à copier dans (`data`): 
-- ips-lycées : un lycée, une session (secteur, taux de mentions, valeur ajoutée)
-- resultats-lycées : un lycée, une rentrée (IPS de la voie générale et technologique)
+- (`ips-colleges-rhone.csv`): un lycée, une session (secteur, taux de mentions, valeur ajoutée)
+- (`ips-lycees-rhone.csv`) : un lycée, une rentrée (IPS de la voie générale et technologique)
 Source des données : DEPP, data.education.gouv.fr 
 
 ## Installer
@@ -18,6 +18,12 @@ Activer l'environnement virtuel
 ## Lancer
 
 Lancer le (`main.py`) depuis (`VS Code`)
+
+```powershell
+uv venv
+uv pip install -r requirements.txt
+uv run python main.py
+```
 
 Sortie attendue: 
 ```
@@ -80,7 +86,7 @@ Le taux de corrélation entre l'IPS et le taux de mention est de 0.73
 
 * **Répartition des établissements : ** 3 lycées sur 4 (71 %)** sont des lycées publics, ce qui est cohérent avec la moyenne nationale (environ 75 % de lycées publics contre 25 % relevant du secteur privé).
 * **Taux de mention :** Il est meilleur dans le secteur privé que dans le public (**70,7 %** contre **58,8 %**, soit un écart de **11,9 points**), ce dernier se situant exactement dans la moyenne nationale qui est de 58,8 % *(source : Ministère de l'Éducation)* A noter cependant : 3 lycées privés avec des taux de mention inférieurs à 40% (soit plus de 30 pts en dessous du taux moyen) malgré des taux de réussite au bac entre 93% et 100%. Ce sont des lycées à orientation technologique avec peu d'effectifs (entre 20 et 45 élèves). 
-* **Profil social (IPS) :** Le profil social moyen est significativement plus favorable dans les lycées privés que dans le public, avec **18 points d'écart** (**125,9** contre **107,9**). A noter: 3 lycées publics ont des IPS élevés (entre 130 et 150). 
+* **Profil social (IPS) :** Le profil social moyen est plus favorable dans les lycées privés que dans le public, avec **18 points d'écart** (**125,9** contre **107,9**). A noter: 3 lycées publics ont des IPS élevés (entre 130 et 150). 
 * **Valeur ajoutée :** Elle est positive dans les deux cas (**2,1** dans le privé contre **0,3** dans le public) et traduit la capacité des deux secteurs à faire progresser les élèves au-delà de leur profil socio-économique de départ.
 
 > **À retenir :** Après l'analyse de ces principaux indicateurs de réussite au baccalauréat, on peut conclure que, à profil social équivalent, **les lycées privés ne font pas mieux que les lycées publics**.
